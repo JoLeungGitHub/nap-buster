@@ -13,8 +13,7 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
-permissions:
-  contents: write   # create releases / upload assets
+permissions: {}
 
 concurrency:
   group: build-release-${{ github.ref }}
@@ -24,6 +23,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write   # create releases / upload assets
     steps:
       - uses: actions/checkout@v4
 
